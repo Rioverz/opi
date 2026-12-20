@@ -1,0 +1,12 @@
+[submodule "opi-hub"]
+	path = opi-hub
+	url = https://github.com/Rioverz/opi-hub.git
+[submodule "opi-cli"]
+	path = opi-cli
+	url = https://github.com/Rioverz/opi-cli.git
+[submodule "opi-mcp"]
+	path = opi-mcp
+	url = https://github.com/Rioverz/opi-mcp.git
+[submodule "opi-engine"]
+	path = opi-engine
+	url = https://github.com/Rioverz/opi-engine.git
