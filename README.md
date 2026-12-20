@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/opi-logo.png" alt="opi" width="360"></p>
+
 # OPI
 
 OPI (Open Probe Interface) is an open stack for debugging and testing microcontroller targets from a host computer.
@@ -66,7 +68,7 @@ They cover Arm Cortex-M0, M0+, M4, M7 and M33 cores.
 | Blue Pill | STM32F030C8 | Cortex-M0 | ST-LINK V2 | SWD (not flashed) |
 | NUCLEO-G071RB | STM32G071RB | Cortex-M0+ | on-board ST-LINK/V2-1 | SWD |
 | NUCLEO-G474RE | STM32G474RE | Cortex-M4 | on-board STLINK-V3 | SWD |
-| NUCLEO-F446RE | STM32F446RE | Cortex-M4 | our in-house CMSIS-DAP probe | JTAG, 1 MHz (4 MHz on an earlier build) |
+| NUCLEO-F446RE | STM32F446RE | Cortex-M4 | our in-house CMSIS-DAP probe | JTAG, 1 MHz |
 | NUCLEO-H755ZI-Q | STM32H755ZI | Cortex-M7 (the M4 core is not driven) | on-board STLINK-V3 | SWD |
 | STM32H743 development board | STM32H743 | Cortex-M7 | our in-house CMSIS-DAP probe | JTAG, 1, 4 and 12 MHz |
 | Custom STM32H743VI board | STM32H743VI | Cortex-M7 | Raspberry Pi Debug Probe | SWD |
@@ -93,6 +95,8 @@ See "Known limits" in the [opi-cli README](opi-cli#known-limits).
 Each repository pins its Rust toolchain in `rust-toolchain.toml`. opi-cli and opi-mcp build against the hub
 revision pinned in their own `Cargo.toml`, not against the submodule checkout, so run a hub built from that same
 revision with them.
+
+To build 0.9.0 from source, use the `main` branch of each repository. The 0.9.0 release binaries are unaffected.
 
 ## Contributing
 
