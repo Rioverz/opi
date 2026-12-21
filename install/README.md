@@ -115,20 +115,64 @@ downgrade works only when the older version can read the existing configuration.
 
 ## Uninstall
 
-1. Stop the hub: `opi hub stop`.
-2. Remove the four programs and the installer's files in `~/.opi/bin`:
-   `rm ~/.opi/bin/opi ~/.opi/bin/opi-hub ~/.opi/bin/opi-probe-rs-worker ~/.opi/bin/opi-mcp ~/.opi/bin/env ~/.opi/bin/env.fish`
-3. Remove the install receipts, which are named after the packages:
-   `rm ~/.config/opi-cli/opi-cli-receipt.json ~/.config/opi-hub/opi-hub-receipt.json`
-   `rm ~/.config/opi-probe-rs-worker/opi-probe-rs-worker-receipt.json ~/.config/opi-mcp/opi-mcp-receipt.json`
-4. Remove the line `. "$HOME/.opi/bin/env"` from each of these files that has it: `~/.profile`, `~/.bashrc`,
-   `~/.bash_profile`, `~/.bash_login`, `~/.zshrc` and `~/.zshenv` (the zsh files are in `$ZDOTDIR` if you set it).
-   If you use fish, also remove `~/.config/fish/conf.d/opi-cli.env.fish`, `opi-hub.env.fish`,
-   `opi-probe-rs-worker.env.fish` and `opi-mcp.env.fish`. An install run with `INSTALLER_NO_MODIFY_PATH=1`, or with
-   `~/.opi/bin` already on your `PATH`, edited none of these files.
+1. Stop the hub: `opi hub stop`. If sessions are open it lists them and asks before closing them; `--yes` skips the
+   question. If it says no hub is running but one is, run it from a shell like the one that started the hub (see Known
+   limits).
+2. Remove the programs. The installer puts nothing in `~/.opi` except `bin`, which holds the four programs and the
+   `env` and `env.fish` helper scripts:
 
-Your OPI data and configuration (under `~/.local/share/opi/` and `~/.local/state/opi-hub/`) stay until you remove
-them.
+   ```sh
+   rm -r ~/.opi/bin
+   rmdir ~/.opi
+   ```
+
+3. Remove the install receipts, one per package. They are in `$XDG_CONFIG_HOME` if you set it, otherwise in
+   `~/.config`:
+
+   ```sh
+   rm "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-cli/opi-cli-receipt.json
+   rm "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-hub/opi-hub-receipt.json
+   rm "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-probe-rs-worker/opi-probe-rs-worker-receipt.json
+   rm "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-mcp/opi-mcp-receipt.json
+   rmdir "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-cli "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-hub
+   rmdir "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-probe-rs-worker "${XDG_CONFIG_HOME:-$HOME/.config}"/opi-mcp
+   ```
+
+4. Remove the `PATH` line. Find it with:
+
+   ```sh
+   grep -n '\.opi/bin/env' ~/.profile ~/.bashrc ~/.bash_profile ~/.bash_login ~/.zshrc ~/.zshenv 2>/dev/null
+   ```
+
+   Delete each line it prints: `. "$HOME/.opi/bin/env"`. If you set `ZDOTDIR`, look for the zsh files there. The
+   installer creates `~/.zshrc` when it is missing, so it may be left empty; remove it if you did not have one. Also
+   remove the four fish files `~/.config/fish/conf.d/opi-cli.env.fish`, `opi-hub.env.fish`,
+   `opi-probe-rs-worker.env.fish` and `opi-mcp.env.fish`. The installer writes them for every user, always under
+   `$HOME/.config`. An install run with `INSTALLER_NO_MODIFY_PATH=1`, or with `~/.opi/bin` already on your `PATH`,
+   edited none of these files. Open a new shell afterwards; a running shell keeps its old `PATH`.
+5. If an admin installed the udev rule, they remove it and reload the rules:
+
+   ```sh
+   sudo rm /etc/udev/rules.d/60-opi.rules
+   sudo udevadm control --reload
+   sudo udevadm trigger
+   ```
+
+   Leave your `plugdev` membership alone; other probe tools may rely on it.
+6. If you added `opi-mcp` to an AI agent's MCP configuration, remove that entry.
+
+Steps 1 to 6 leave your data. To remove it too, delete these folders (skip any that do not exist):
+
+- `${XDG_STATE_HOME:-$HOME/.local/state}/opi-hub`: the hub's keys, state and logs.
+- `${XDG_DATA_HOME:-$HOME/.local/share}/opi`: your own target definitions, in its `targets` folder. If you set
+  `OPI_HUB_USER_TARGET_DIR`, your target definitions are in that folder.
+- `$XDG_RUNTIME_DIR/opi-hub`, when `XDG_RUNTIME_DIR` is set: the hub's run files, including its access key. Without
+  `XDG_RUNTIME_DIR` they are in the state folder's `run` folder.
+
+The state folder also holds the keys you saved with `opi hub trust`. Once the state folder is gone, the next hub makes
+a new key, and every client that trusted the old one must run `opi hub trust` again. If you started the hub with
+`OPI_HUB_DATA_DIR`, its run and state folders are under that path. The keys you saved with `opi hub trust` are still in
+the default state folder above.
 
 ## Known limits
 
