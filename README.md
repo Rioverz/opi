@@ -23,7 +23,7 @@ This repository ties the parts together as Git submodules.
 
 ## Install
 
-0.9.0 ships for Linux on x86_64; aarch64 is planned. The installer puts `opi`, `opi-hub`, its probe worker and
+0.10.0 ships for Linux on x86_64; aarch64 is planned. The installer puts `opi`, `opi-hub`, its probe worker and
 `opi-mcp` in `~/.opi/bin`:
 
     curl -fsSL https://rioverz.com/opi/install.sh | sh
@@ -32,16 +32,16 @@ The install command uses `curl` (the install page also allows `wget`). A minimal
 CA certificates, so install both first.
 
 The [install page](install/README.md) has the pinned-version command for CI, how the download is checked, and how
-to update and uninstall. A probe needs a udev rule before a normal user can open it; `opi hub doctor` prints the
+to update and uninstall. A probe needs a udev rule before a normal user can open it; `opi doctor` prints the
 rule and the commands that install it.
 
-There is no release build for Windows or macOS in 0.9.0.
+There is no release build for Windows or macOS in 0.10.0.
 
 ## First run
 
 Connect a probe and a board, then:
 
-    opi hub doctor                            # starts the hub and reports what it finds
+    opi doctor                                # starts the hub and reports what it finds
     opi session attach --target STM32F072RB
     opi flash program app.elf
     opi rtt --elf app.elf                     # the board's RTT log; Ctrl-C to stop
@@ -49,7 +49,7 @@ Connect a probe and a board, then:
     opi hub stop
 
 `STM32F072RB` is an example target name. `app.elf` stands for your own firmware image; `opi rtt` needs SEGGER RTT in
-it. `opi hub doctor` exits 0 whatever it finds, so read its lines, not its exit code. To let an AI agent use
+it. `opi doctor` exits 4 when no probe can be used, and its lines say why. To let an AI agent use
 the same hub, add `opi-mcp` to your MCP client:
 see [opi-mcp](opi-mcp).
 
@@ -96,7 +96,7 @@ Each repository pins its Rust toolchain in `rust-toolchain.toml`. opi-cli and op
 revision pinned in their own `Cargo.toml`, not against the submodule checkout, so run a hub built from that same
 revision with them.
 
-To build 0.9.0 from source, use the `main` branch of each repository. The 0.9.0 release binaries are unaffected.
+To build 0.10.0 from source, use the `main` branch of each repository. The 0.10.0 release binaries are unaffected.
 
 ## Contributing
 

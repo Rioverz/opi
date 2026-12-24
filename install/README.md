@@ -1,6 +1,6 @@
 # Install OPI
 
-OPI (Open Probe Interface) 0.9.0 installs on Linux on x86_64 (aarch64 is planned). One install puts four programs in
+OPI (Open Probe Interface) 0.10.0 installs on Linux on x86_64 (aarch64 is planned). One install puts four programs in
 `~/.opi/bin`, all from one release and at one version: `opi-hub`, the hub at the centre of OPI;
 `opi-probe-rs-worker`, the hub's probe worker; `opi`, the command line interface (package opi-cli); and
 `opi-mcp`, the MCP server for AI agents.
@@ -21,20 +21,20 @@ curl -fsSL https://rioverz.com/opi/install.sh | sh
 A fixed version, for CI and scripts (pin a version, never latest):
 
 ```sh
-curl -fsSL https://github.com/Rioverz/opi/releases/download/v0.9.0/install.sh | sh
+curl -fsSL https://github.com/Rioverz/opi/releases/download/v0.10.0/install.sh | sh
 ```
 
 The installer adds `~/.opi/bin` to your `PATH` through your shell profile; open a new shell, then check the install:
 
 ```sh
-opi hub doctor
+opi doctor
 ```
 
 ## USB probe access (Linux)
 
-Plug in your probe and run `opi hub doctor`. If doctor says this user cannot open the probe, an admin runs the
+Plug in your probe and run `opi doctor`. If doctor says this user cannot open the probe, an admin runs the
 commands it prints: they write the udev rule to `/etc/udev/rules.d/60-opi.rules`, then run
-`sudo udevadm control --reload` and `sudo udevadm trigger`. Unplug and replug the probe, then run `opi hub doctor`
+`sudo udevadm control --reload` and `sudo udevadm trigger`. Unplug and replug the probe, then run `opi doctor`
 again.
 
 A user at the desktop seat needs nothing more. A user on SSH, or a service user, also joins the `plugdev` group
@@ -47,9 +47,9 @@ log. The commands are the ones in the
 [Quick start in opi-cli](https://github.com/Rioverz/opi-cli/blob/main/README.md#quick-start),
 which owns the list; go there for more commands and for GDB.
 
-`opi hub doctor` shows whether the hub sees your probe. It prints what it found, with advice when something fails. A
-working probe gives `ok: N probe(s) available: <selectors>`. No probe is a finding, not an error, and doctor exits 0
-whatever it finds, so read its lines, not its exit code.
+`opi doctor` shows whether the hub sees your probe. It prints what it found, with advice when something fails. A
+working probe gives `OPI setup: ready` and a `Probe:` line for it. When no probe can be used, doctor exits 4 and its
+lines say why.
 
 Then list the probes, attach to your board, flash an image, read its log and close the session:
 
@@ -89,8 +89,8 @@ To check a downloaded archive or `install.sh` against the release it came from, 
 release's tag:
 
 ```sh
-gh release verify-asset v0.9.0 opi-hub-x86_64-unknown-linux-gnu.tar.xz -R Rioverz/opi
-gh release verify-asset v0.9.0 install.sh -R Rioverz/opi
+gh release verify-asset v0.10.0 opi-hub-x86_64-unknown-linux-gnu.tar.xz -R Rioverz/opi
+gh release verify-asset v0.10.0 install.sh -R Rioverz/opi
 ```
 
 `gh release verify-asset` needs a GitHub login (`gh auth login`, or a token in `GH_TOKEN`).
@@ -101,7 +101,7 @@ The install script itself is not signed, and a script piped straight into `sh` i
 ## Update
 
 Run the install command again. It stops a running hub first (`opi hub stop`) and refuses while sessions are open:
-end them, or stop the hub yourself, and run it again. Then run `opi hub doctor`, which also starts the hub again.
+end them, or stop the hub yourself, and run it again. Then run `opi doctor`, which also starts the hub again.
 Your configuration is kept.
 
 If no hub is running but the stop step still fails, run the installer with `OPI_INSTALL_SKIP_HUB_STOP=1`:
@@ -185,4 +185,4 @@ the default state folder above.
 
 ## Windows and macOS
 
-Not in 0.9.0.
+Not in 0.10.0.
