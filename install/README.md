@@ -93,6 +93,9 @@ gh release verify-asset v0.9.0 opi-hub-x86_64-unknown-linux-gnu.tar.xz -R Riover
 gh release verify-asset v0.9.0 install.sh -R Rioverz/opi
 ```
 
+`gh release verify-asset` needs a GitHub login (`gh auth login`, or a token in `GH_TOKEN`).
+The installer's own checksum check needs none.
+
 The install script itself is not signed, and a script piped straight into `sh` is not verified.
 
 ## Update
