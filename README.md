@@ -39,7 +39,8 @@ There is no release build for Windows or macOS in 0.10.0.
 
 ## First run
 
-Connect a probe and a board, then:
+Connect a probe and a board. With more than one probe attached, opi-cli asks which to use at a terminal, or exits 2
+and lists them in a script; `--probe` picks one. Then:
 
     opi doctor                                # starts the hub and reports what it finds
     opi session attach --target STM32F072RB
