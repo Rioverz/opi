@@ -51,7 +51,8 @@ which owns the list; go there for more commands and for GDB.
 working probe gives `OPI setup: ready` and a `Probe:` line for it. When no probe can be used, doctor exits 4 and its
 lines say why.
 
-Then list the probes, attach to your board, flash an image, read its log and close the session:
+Then list the probes, attach to your board, flash an image, read its log and close the session. With more than one
+probe attached, opi-cli asks which to use at a terminal, or exits 2 and lists them in a script; `--probe` picks one.
 
 ```sh
 opi probe list
@@ -65,9 +66,7 @@ opi session detach
 - `STM32F072RB` is an example target name. Use the name of your chip.
 - `--elf` lets `opi rtt` find the RTT control block from the image. Ctrl-C ends the reader.
 - The firmware must contain SEGGER RTT. With no `_SEGGER_RTT` symbol in the image, `opi rtt --elf` refuses it and
-  exits 2.
-- With more than one probe attached, opi-cli asks which to use at a terminal, or exits 2 and lists them in a script;
-  `--probe` picks one.
+  exits 2. For C firmware, SEGGER's [RTT sources](https://github.com/SEGGERMicro/RTT) add it.
 - The shipped udev rule covers ST-LINK probes and the Raspberry Pi Debug Probe only. Any other probe needs a rule of
   your own; see
   [Supported hardware](https://github.com/Rioverz/opi-cli/blob/main/README.md#supported-hardware) in opi-cli.
